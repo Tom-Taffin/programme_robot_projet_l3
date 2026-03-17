@@ -2,14 +2,20 @@ import jpype
 import jpype.imports
 from jpype.types import *
 
+from l3s6.projet.star.interaction.view import PlayerView
+import board_manager
+
 jpype.startJVM(classpath=["../carcassonne_connection_library/target/reflector-interaction-1.0-SNAPSHOT.jar"])
 
-from l3s6.projet.star.interaction.view import PlayerView
-
-
 class RobotView:
-    def __init__(self, ipAddress, port, id):
-        self.ipAddress = ipAddress
+    def __init__(self, ip_adress, port, id):
+        self.ip_adress = ip_adress
         self.port = port
         self.id = id
+        self.board_manager = BoardManager()
+
         self.delegate = PlayerView(ipAddress, port, id)
+
+    def updateOnOffers(self, id, player, tile):
+        if self.id != id:
+            return
