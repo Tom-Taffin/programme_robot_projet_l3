@@ -13,3 +13,6 @@ class Player:
 
     def has_meeples(self):
         self.player.hasMeeples()
+
+    def get_id(self):
+        return self.player.getId()
