@@ -19,3 +19,9 @@ class RobotView:
     def updateOnOffers(self, id, player, tile):
         if self.id != id:
             return
+
+    def updateOnPlaces(self, id, player, tile, orientation, x, y):
+        if id != "ARB":
+            return
+
+        self.board_manager.placeTile(x, y, tile, orientation)
