@@ -1,7 +1,10 @@
 import jvm
+from jpype import JImplements, JOverride
+from l3s6.projet.star.robot import IPythonCallback, PlayerViewPython
 from l3s6.projet.star.interaction.view import PlayerView
 from board_manager import BoardManager
 
+@JImplements(IPythonCallback)
 class RobotView:
     def __init__(self, ip_adress, port, id):
         self.ip_adress = ip_adress
@@ -9,13 +12,15 @@ class RobotView:
         self.id = id
         self.board_manager = BoardManager()
 
-        self.delegate = PlayerView(ipAddress, port, id)
+        self.delegate = PlayerViewPython(ipAddress, port, id, self)
 
-    def updateOnOffers(self, id, player, tile):
+    @JOverride
+    def updateOnOffer(self, id, player, tile):
         if self.id != id:
             return
 
-    def updateOnPlaces(self, id, player, tile, orientation, x, y):
+    @JOverride
+    def updateOnPlace(self, id, player, tile, orientation, x, y):
         if id != "ARB":
             return
 

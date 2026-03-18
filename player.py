@@ -1,7 +1,7 @@
 import jvm
 from l3s6.projet.star.game.player import Player as JavaPlayer
 
-class Player():
+class Player:
     def __init__(self, ID, number_of_meeples):
         self.player = JavaPlayer(ID, number_of_meeples)
 
