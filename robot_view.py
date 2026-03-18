@@ -1,11 +1,6 @@
-import jpype
-import jpype.imports
-from jpype.types import *
-
-jpype.startJVM(classpath=["../carcassonne_connection_library/target/reflector-interaction-1.0-SNAPSHOT.jar"])
-
+import jvm
 from l3s6.projet.star.interaction.view import PlayerView
-import board_manager
+from board_manager import BoardManager
 
 class RobotView:
     def __init__(self, ip_adress, port, id):
