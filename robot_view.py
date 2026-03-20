@@ -2,7 +2,6 @@ import jvm
 import random
 from jpype import JImplements, JOverride
 from l3s6.projet.star.robot import IPythonCallback, PlayerViewPython
-from l3s6.projet.star.interaction.view import PlayerView
 from game_manager import GameManager
 from player import Player
 
