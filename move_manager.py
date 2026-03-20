@@ -1,3 +1,4 @@
+from abc import ABC, abstractmethod
 class MoveManager:
     def __init__(self, board):
         self.board = board
@@ -8,13 +9,15 @@ class MoveManager:
         """
         return player.has_meeples()
 
-    def get_tile_placement(self, tile_string):
+    @abstractmethod
+    def get_tile_placement(self, tile_string, player):
         """
         Returns a valid move for this tile, or None if there are no valid moves.
         """
         return None
 
-    def get_meeple_placement(self, tile_string, orientation):
+    @abstractmethod
+    def get_meeple_placement(self, tile_string, player):
         """
         Returns a valid move for this tile and a meeple, or None if there are no valid moves.
         """

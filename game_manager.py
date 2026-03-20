@@ -28,8 +28,8 @@ class GameManager:
         """
         return self.move_manager.get_tile_placement(tile_string)
 
-    def get_meeple_placement(self, tile_string, orientation):
+    def get_meeple_placement(self, tile_string, orientation, self.player):
         """
         Returns a random valid zone to place a meeple on the given tile, or None if there are no valid moves.
         """
-        return self.move_manager.get_meeple_placement(tile_string, orientation)
+        return self.move_manager.get_meeple_placement(tile_string, self.player)

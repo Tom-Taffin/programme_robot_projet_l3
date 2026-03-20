@@ -11,7 +11,7 @@ class RandomMoveManager(MoveManager):
         """
         return random.random() < 0.5 and super().should_place_meeple(tile_string, player)
 
-    def get_tile_placement(self, tile_string):
+    def get_tile_placement(self, tile_string, player):
         """
         Returns a random possible move with the given tile, or None if there are no valid moves.
         """
@@ -47,7 +47,7 @@ class RandomMoveManager(MoveManager):
 
         return random.choice(valid_moves)
 
-    def get_meeple_placement(self, tile_string, orientation):
+    def get_meeple_placement(self, tile_string, orientation, player):
         """
         Returns a random valid zone to place a meeple on the given tile, or None if there are no valid moves.
         """
