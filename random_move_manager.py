@@ -1,24 +1,17 @@
 import jvm
 import random
 import jpype
-from l3s6.projet.star.game.board import Board
-from l3s6.projet.star.game.tile import Tile, TileBuilder
+from move_manager import MoveManager
+from l3s6.projet.star.game.tile import TileBuilder
 
-class BoardManager:
-    def __init__(self):
-        self.board = Board()
-
-    def place_tile(self, x, y, tile, orientation):
-        tile = TileBuilder.build(orientation + tile);
-        self.board.putTileAt(tile, Coordinates(x, y))
-
-    def should_place_meeple(self, tile_string):
+class RandomMoveManager(MoveManager):
+    def should_place_meeple(self, tile_string, player):
         """
         Returns True if the robot should place a meeple with the tile.
         """
-        return random.random() < 0.5
+        return random.random() < 0.5 and super().should_place_meeple(tile_string, player)
 
-    def get_random_tile_placement(self, tile_string):
+    def get_tile_placement(self, tile_string):
         """
         Returns a random possible move with the given tile, or None if there are no valid moves.
         """
@@ -54,7 +47,7 @@ class BoardManager:
 
         return random.choice(valid_moves)
 
-    def get_random_meeple_placement(self, tile_string, orientation):
+    def get_meeple_placement(self, tile_string, orientation):
         """
         Returns a random valid zone to place a meeple on the given tile, or None if there are no valid moves.
         """

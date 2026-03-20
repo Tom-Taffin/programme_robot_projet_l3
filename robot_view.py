@@ -3,7 +3,7 @@ import random
 from jpype import JImplements, JOverride
 from l3s6.projet.star.robot import IPythonCallback, PlayerViewPython
 from l3s6.projet.star.interaction.view import PlayerView
-from board_manager import BoardManager
+from game_manager import GameManager
 from player import Player
 
 @JImplements(IPythonCallback)
@@ -13,7 +13,7 @@ class RobotView:
         self.port = port
         self.id = id
         self.player = Player("ROBOT", 8)
-        self.board_manager = BoardManager()
+        self.game_manager = GameManager(self.player)
 
         self.delegate = PlayerViewPython(ip_address, port, id, self)
 
@@ -22,17 +22,17 @@ class RobotView:
         if self.player.get_id() != id:
             return
 
-        move = self.board_manager.get_random_tile_placement(tile)
+        move = self.game_manager.get_tile_placement(tile)
         if move is None:
             return
 
         orientation, x, y = move
 
-        if board_manager.should_place_meeple(tile):
+        if not self.game_manager.should_place_meeple(tile):
             self.delegate.send("PLACES", self.player.get_id(), orientation, x, y)
             return
 
-        meeple_placement = self.board_manager.get_random_meeple_placement(tile, orientation)
+        meeple_placement = self.game_manager.get_meeple_placement(tile, orientation)
         if meeple_placement is None:
             return
 
@@ -45,7 +45,7 @@ class RobotView:
         if id != "ARB":
             return
 
-        self.board_manager.placeTile(x, y, tile, orientation)
+        self.game_manager.place_tile(x, y, tile, orientation)
 
 
 if __name__ == '__main__':
