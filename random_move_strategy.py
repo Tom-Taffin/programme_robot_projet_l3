@@ -1,10 +1,10 @@
 import jvm
 import random
 import jpype
-from move_manager import MoveManager
+from move_strategy import MoveStrategy
 from l3s6.projet.star.game.tile import TileBuilder
 
-class RandomMoveManager(MoveManager):
+class RandomMoveStrategy(MoveStrategy):
     def should_place_meeple(self, tile_string, player):
         """
         Returns True if the robot should place a meeple with the tile.

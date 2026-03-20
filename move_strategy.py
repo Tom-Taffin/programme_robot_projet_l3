@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-class MoveManager:
+class MoveStrategy:
     def __init__(self, board):
         self.board = board
 
