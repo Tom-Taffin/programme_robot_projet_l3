@@ -5,6 +5,18 @@ from game_manager import GameManager
 from player import Player
 
 @JImplements(IPythonCallback)
+class PythonCallback:
+    def __init__(self, robot_view):
+        self.robot_view = robot_view
+
+    @JOverride
+    def updateOnOffer(self, id, player, tile):
+        self.robot_view.updateOnOffer(id, player, tile)
+
+    @JOverride
+    def updateOnPlace(self, id, player, tile, orientation, x, y):
+        self.robot_view.updateOnPlace(id, player, tile, orientation, x, y)
+
 class RobotView:
     def __init__(self, ip_address, port, id):
         PlayerViewPython = JClass("l3s6.projet.star.robot.PlayerViewPython")
@@ -14,7 +26,8 @@ class RobotView:
         self.player = Player("ROBOT", 8)
         self.game_manager = GameManager(self.player)
 
-        self.delegate = PlayerViewPython(ip_address, port, id, self)
+        callback = PythonCallback(self)
+        self.delegate = PlayerViewPython(ip_address, port, id, callback)
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
@@ -49,3 +62,6 @@ class RobotView:
 
 if __name__ == '__main__':
     robot = RobotView("localhost", 3000, "ROBOT")
+
+    while True:
+        pass
