@@ -3,8 +3,10 @@ package l3s6.projet.star.robot;
 import l3s6.projet.star.interaction.view.PlayerView;
 import java.net.URISyntaxException;
 import java.io.IOException;
+import l3s6.projet.star.interaction.network.PlayerClient;
 
-public class PlayerViewPython extends PlayerView {
+
+public class PlayerViewPython extends PlayerView<PlayerClient> {
     private IPythonCallback callback;
 
     public PlayerViewPython(String ip, int port, String id, IPythonCallback callback) throws URISyntaxException, InterruptedException{
@@ -12,12 +14,13 @@ public class PlayerViewPython extends PlayerView {
         this.callback = callback;
     }
 
-    public void updateOnOffer(String id, Object player, String tile) {
+    @Override
+    public void updateOnOffer(String id, String player, String tile) {
         callback.updateOnOffer(id, player, tile);
     }
 
-    public void updateOnPlace(String id, Object player, String tile,
-                                String orientation, int x, int y) {
-        callback.updateOnPlace(id, player, tile, orientation, x, y);
+    @Override
+    public void updateOnPlace(String id, String player, String orientation, int x, int y){
+        callback.updateOnPlace(id, player, orientation, x, y);
     }
 }

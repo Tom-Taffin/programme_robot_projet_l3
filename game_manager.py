@@ -10,9 +10,13 @@ class GameManager:
         self.board = Board()
         self.player = player
         self.move_strategy = RandomMoveStrategy(self.board)
+        self.last_drawn_tile = None
 
-    def place_tile(self, x, y, tile, orientation):
-        tile = TileBuilder.build(orientation + tile)
+    def save_last_drawn_tile(self, tile):
+        self.last_drawn_tile = tile
+
+    def place_tile(self, orientation, x, y):
+        tile = TileBuilder.build(orientation + self.last_drawn_tile)
         self.board.putTileAt(tile, Coordinates(x, y))
 
     def should_place_meeple(self, tile_string):

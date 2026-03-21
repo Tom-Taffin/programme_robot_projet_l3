@@ -3,6 +3,7 @@ from jpype import JImplements, JOverride, JClass
 from l3s6.projet.star.robot import IPythonCallback
 from game_manager import GameManager
 from player import Player
+import time
 
 @JImplements(IPythonCallback)
 class PythonCallback:
@@ -14,8 +15,8 @@ class PythonCallback:
         self.robot_view.updateOnOffer(id, player, tile)
 
     @JOverride
-    def updateOnPlace(self, id, player, tile, orientation, x, y):
-        self.robot_view.updateOnPlace(id, player, tile, orientation, x, y)
+    def updateOnPlace(self, id, player, orientation, x, y):
+        self.robot_view.updateOnPlace(id, player, orientation, x, y)
 
 class RobotView:
     def __init__(self, ip_address, port, id):
@@ -28,11 +29,22 @@ class RobotView:
 
         callback = PythonCallback(self)
         self.delegate = PlayerViewPython(ip_address, port, id, callback)
+        self.delegate.send("PLAYS")
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
-        if self.player.get_id() != player or id != "ARB":
+        print(id, player, tile)
+        if id != "arbitre":
             return
+
+        self.game_manager.save_last_drawn_tile(tile)
+        print("tuile sauvegardée")
+        print(self.player.get_id() != player)
+
+        if self.player.get_id() != player:
+            return
+
+        print("Je passe devant")
 
         if self.game_manager.should_place_meeple(tile):
             move = self.game_manager.get_meeple_placement(tile)
@@ -53,15 +65,15 @@ class RobotView:
 
 
     @JOverride
-    def updateOnPlace(self, id, player, tile, orientation, x, y):
-        if id != "ARB":
+    def updateOnPlace(self, id, player, orientation, x, y):
+        if id != "arbitre":
             return
 
-        self.game_manager.place_tile(x, y, tile, orientation)
+        self.game_manager.place_tile(orientation, x, y)
 
 
 if __name__ == '__main__':
     robot = RobotView("localhost", 3000, "ROBOT")
 
     while True:
-        pass
+        time.sleep(1)
