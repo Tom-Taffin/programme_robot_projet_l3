@@ -15,4 +15,4 @@ class Player:
         return self.player.hasMeeples()
 
     def get_id(self):
-        return self.player.getId()
+        return self.player.getID()
