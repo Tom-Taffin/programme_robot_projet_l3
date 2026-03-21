@@ -1,13 +1,13 @@
 import jvm
-import random
-from jpype import JImplements, JOverride
-from l3s6.projet.star.robot import IPythonCallback, PlayerViewPython
+from jpype import JImplements, JOverride, JClass
+from l3s6.projet.star.robot import IPythonCallback
 from game_manager import GameManager
 from player import Player
 
 @JImplements(IPythonCallback)
 class RobotView:
     def __init__(self, ip_address, port, id):
+        PlayerViewPython = JClass("l3s6.projet.star.robot.PlayerViewPython")
         self.ip_address = ip_address
         self.port = port
         self.id = id
@@ -18,10 +18,18 @@ class RobotView:
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
-        if self.player.get_id() != id:
+        if self.player.get_id() != player or id != "ARB":
             return
 
-        if not self.game_manager.should_place_meeple(tile):
+        if self.game_manager.should_place_meeple(tile):
+            move = self.game_manager.get_meeple_placement(tile)
+
+            if move is None:
+                return
+
+            orientation, x, y, direction, zone_index = move
+            self.delegate.send("PLACES", self.id, orientation, x, y, direction, zone_index)
+        else:
             move = self.game_manager.get_tile_placement(tile)
 
             if move is None:
@@ -29,14 +37,6 @@ class RobotView:
 
             orientation, x, y = move
             self.delegate.send("PLACES", self.player.get_id(), orientation, x, y)
-        else:
-            meeple_placement = self.game_manager.get_meeple_placement(tile)
-
-            if meeple_placement is None:
-                return
-
-            orientation = direction, zone_index = meeple_placement
-            self.delegate.send("PLACES", self.id, orientation, x, y, direction, zone_index)
 
 
     @JOverride
@@ -48,4 +48,4 @@ class RobotView:
 
 
 if __name__ == '__main__':
-    RobotView("localhost", 3000, "ROBOT");
+    robot = RobotView("localhost", 3000, "ROBOT")

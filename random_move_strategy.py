@@ -2,7 +2,6 @@ import jvm
 import random
 import jpype
 from move_strategy import MoveStrategy
-from l3s6.projet.star.game.tile import TileBuilder
 
 class RandomMoveStrategy(MoveStrategy):
     def should_place_meeple(self, tile_string, player):
@@ -15,6 +14,8 @@ class RandomMoveStrategy(MoveStrategy):
         """
         Returns a random possible move with the given tile, or None if there are no valid moves.
         """
+        TileBuilder = jpype.JClass("l3s6.projet.star.game.tile.TileBuilder")
+        Direction = jpype.JClass("l3s6.projet.star.game.tile.Direction")
         orientations = ["N", "E", "S", "W"]
         frontier = self.board.getOutsideFrontierTiles()
 
@@ -28,7 +29,7 @@ class RandomMoveStrategy(MoveStrategy):
                     y = coord.getY()
 
                     compatible = True
-                    for direction in jpype.JClass("l3s6.projet.star.game.tile.Direction").values():
+                    for direction in Direction.values():
                         adjacent_coord = coord.getAdjacent(direction)
                         if self.board.hasTile(adjacent_coord):
                             adjacent_tile = self.board.getTileAt(adjacent_coord)
@@ -47,12 +48,20 @@ class RandomMoveStrategy(MoveStrategy):
 
         return random.choice(valid_moves)
 
-    def get_meeple_placement(self, tile_string, orientation, player):
+    def get_meeple_placement(self, tile_string, player):
         """
         Returns a random valid zone to place a meeple on the given tile, or None if there are no valid moves.
         """
         Topology = jpype.JClass("l3s6.projet.star.game.edge.Topology")
         Direction = jpype.JClass("l3s6.projet.star.game.tile.Direction")
+        TileBuilder = jpype.JClass("l3s6.projet.star.game.tile.TileBuilder")
+
+        # First, get a valid tile placement to know orientation, x, y
+        placement = self.get_tile_placement(tile_string, player)
+        if placement is None:
+            return None
+
+        orientation, x, y = placement
 
         try:
             tile = TileBuilder().build(orientation + tile_string)
@@ -88,4 +97,5 @@ class RandomMoveStrategy(MoveStrategy):
         if not valid_placements:
             return None
 
-        return random.choice(valid_placements)
+        direction, zone_index = random.choice(valid_placements)
+        return (orientation, x, y, direction, zone_index)

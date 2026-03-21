@@ -12,7 +12,7 @@ class GameManager:
         self.move_strategy = RandomMoveStrategy(self.board)
 
     def place_tile(self, x, y, tile, orientation):
-        tile = TileBuilder.build(orientation + tile);
+        tile = TileBuilder.build(orientation + tile)
         self.board.putTileAt(tile, Coordinates(x, y))
 
     def should_place_meeple(self, tile_string):
@@ -25,9 +25,9 @@ class GameManager:
         """
         Returns a random possible move with the given tile, or None if there are no valid moves.
         """
-        return self.move_strategy.get_tile_placement(tile_string)
+        return self.move_strategy.get_tile_placement(tile_string, self.player)
 
-    def get_meeple_placement(self, tile_string, orientation, self.player):
+    def get_meeple_placement(self, tile_string, player):
         """
         Returns a random valid zone to place a meeple on the given tile, or None if there are no valid moves.
         """
