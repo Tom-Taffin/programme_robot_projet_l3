@@ -27,38 +27,7 @@ class RandomMoveStrategy(MoveStrategy):
         """
         Returns a random possible move with the given tile, or None if there are no valid moves.
         """
-        orientations = ["N", "E", "S", "W"]
-
-        frontier = self.board.getOutsideFrontierTiles()
-
-        valid_moves = []
-
-        for coord in frontier:
-            for orientation in orientations:
-                try:
-                    tile = TileBuilder().build(orientation + tile_string)
-                    x = coord.getX()
-                    y = coord.getY()
-
-                    compatible = True
-                    for direction in Direction.values():
-                        adjacent_coord = coord.getAdjacent(direction)
-                        if self.board.hasTile(adjacent_coord):
-                            adjacent_tile = self.board.getTileAt(adjacent_coord)
-                            if not tile.isCompatibleWith(adjacent_tile, direction):
-                                compatible = False
-                                break
-
-                    if compatible:
-                        valid_moves.append((orientation, x, y))
-
-                except Exception:
-                    continue
-
-        if not valid_moves:
-            return None
-
-        return random.choice(valid_moves)
+        return random.choice(self.valid_tile_placements(tile_string))
 
     def get_meeple_placement(self, tile_string, player):
         """

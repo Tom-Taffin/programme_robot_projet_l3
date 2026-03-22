@@ -12,15 +12,27 @@ class PythonCallback:
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
-        self.robot_view.updateOnOffer(id, player, tile)
+        try:
+            self.robot_view.updateOnOffer(id, player, tile)
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
 
     @JOverride
     def updateOnPlace(self, id, player, orientation, x, y):
-        self.robot_view.updateOnPlace(id, player, orientation, x, y)
+        try:
+            self.robot_view.updateOnPlace(id, player, orientation, x, y)
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
 
     @JOverride
     def updateOnBlameWithReason(self, id, player, reason):
-        self.robot_view.updateOnBlameWithReason(id, player, reason)
+        try:
+            self.robot_view.updateOnBlameWithReason(id, player, reason)
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
 
 class RobotView:
     def __init__(self, ip_address, port, id):
@@ -51,7 +63,7 @@ class RobotView:
                 return
 
             orientation, x, y, direction, zone_index = move
-            self.delegate.send("PLACES", self.id, orientation, x, y, "regular", direction[0] + zone_index)
+            self.delegate.send("PLACES", self.id, orientation, x, y, "regular", str(direction)[0] + str(zone_index))
         else:
             move = self.game_manager.get_tile_placement(tile)
 
@@ -77,6 +89,8 @@ class RobotView:
         if player != self.player.get_id():
             return
 
+        tile = self.game_manager.last_drawn_tile
+
         if self.game_manager.should_place_meeple(tile):
             move = self.game_manager.get_meeple_placement(tile)
 
@@ -84,7 +98,7 @@ class RobotView:
                 return
 
             orientation, x, y, direction, zone_index = move
-            self.delegate.send("PLACES", self.id, orientation, x, y, direction, zone_index)
+            self.delegate.send("PLACES", self.id, orientation, x, y, "regular", str(direction)[0] + str(zone_index))
         else:
             move = self.game_manager.get_tile_placement(tile)
 

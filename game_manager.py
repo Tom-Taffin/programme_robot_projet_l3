@@ -35,12 +35,10 @@ class GameManager:
         """
         Returns a random possible move with the given tile, or None if there are no valid moves.
         """
-        print("get_tile_placement", tile_string)
         return self.move_strategy.get_tile_placement(str(tile_string), self.player)
 
     def get_meeple_placement(self, tile_string):
         """
         Returns a random valid zone to place a meeple on the given tile, or None if there are no valid moves.
         """
-        print("get_meeple_placement", tile_string)
         return self.move_strategy.get_meeple_placement(str(tile_string), self.player)
