@@ -22,4 +22,9 @@ public class PlayerViewPython extends PlayerView<PlayerClient> {
     public void updateOnPlace(String id, String player, String orientation, int x, int y){
         callback.updateOnPlace(id, player, orientation, x, y);
     }
+
+    @Override
+    public void updateOnBlameWithReason(String id, String player, String reason){
+        callback.updateOnBlameWithReason(id, player, reason);
+    }
 }

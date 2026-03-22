@@ -12,7 +12,16 @@ class RandomMoveStrategy(MoveStrategy):
         """
         Returns True if the robot should place a meeple with the tile.
         """
-        return random.random() < 0.5 and super().should_place_meeple(tile_string, player)
+        nbFields = 0
+
+        tile = TileBuilder().build("N" + tile_string)
+
+        for direction in Direction.values():
+            edge = tile.getEdge(direction)
+            if edge.getSize() == 1 and edge.getZoneAt(0).getTopology() == Topology.FIELD:
+                nbFields += 1
+
+        return nbFields < 4 and random.random() < 0.5 and super().should_place_meeple(tile_string, player)
 
     def get_tile_placement(self, tile_string, player):
         """

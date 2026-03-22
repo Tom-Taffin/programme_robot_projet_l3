@@ -29,7 +29,7 @@ class GameManager:
         """
         Returns True if the robot should place a meeple with the tile.
         """
-        return self.move_strategy.should_place_meeple(tile_string, self.player)
+        return self.move_strategy.should_place_meeple(str(tile_string), self.player)
 
     def get_tile_placement(self, tile_string):
         """
