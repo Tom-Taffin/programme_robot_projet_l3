@@ -5,7 +5,6 @@ import java.net.URISyntaxException;
 import java.io.IOException;
 import l3s6.projet.star.interaction.network.PlayerClient;
 
-
 public class PlayerViewPython extends PlayerView<PlayerClient> {
     private IPythonCallback callback;
 

@@ -1,9 +1,9 @@
 import jvm
 from jpype import JImplements, JOverride, JClass
 from l3s6.projet.star.robot import IPythonCallback
+from l3s6.projet.star.robot import PlayerViewPython
 from game_manager import GameManager
 from player import Player
-import time
 
 @JImplements(IPythonCallback)
 class PythonCallback:
@@ -20,7 +20,6 @@ class PythonCallback:
 
 class RobotView:
     def __init__(self, ip_address, port, id):
-        PlayerViewPython = JClass("l3s6.projet.star.robot.PlayerViewPython")
         self.ip_address = ip_address
         self.port = port
         self.id = id
@@ -33,18 +32,13 @@ class RobotView:
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
-        print(id, player, tile)
         if id != "arbitre":
             return
 
         self.game_manager.save_last_drawn_tile(tile)
-        print("tuile sauvegardée")
-        print(self.player.get_id() != player)
 
         if self.player.get_id() != player:
             return
-
-        print("Je passe devant")
 
         if self.game_manager.should_place_meeple(tile):
             move = self.game_manager.get_meeple_placement(tile)
@@ -76,4 +70,4 @@ if __name__ == '__main__':
     robot = RobotView("localhost", 3000, "ROBOT")
 
     while True:
-        time.sleep(1)
+        pass
