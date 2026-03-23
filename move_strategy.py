@@ -12,7 +12,7 @@ class MoveStrategy(ABC):
         """
         Returns True if the robot should place a meeple with the tile.
         """
-        return player.has_meeples()
+        return player.hasMeeples()
 
     @abstractmethod
     def get_tile_placement(self, tile_string, player):

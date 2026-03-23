@@ -1,5 +1,3 @@
-from absl.logging import exception
-
 import jvm
 import jpype
 from l3s6.projet.star.game.board import Board, Coordinates

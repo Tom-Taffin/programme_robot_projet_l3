@@ -3,8 +3,9 @@ import sys
 from jpype import JImplements, JOverride
 from l3s6.projet.star.robot import IPythonCallback
 from l3s6.projet.star.robot import PlayerViewPython
+from l3s6.projet.star.game.player import Player
+
 from game_manager import GameManager
-from player import Player
 
 @JImplements(IPythonCallback)
 class PythonCallback:
@@ -57,19 +58,15 @@ class RobotView:
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
-        print("updateOnOffer", id, player, tile)
-
         if id != "arbitre":
             print("returning because not arbitre")
             return
 
         self.game_manager.save_last_drawn_tile(tile)
 
-        if self.player.get_id() != player:
-            print("returning because not for me player")
+        if self.player.getID() != player:
             return
-
-        print("updateOnOffer2")
+        
         self._play_turn(tile)
 
     @JOverride
@@ -86,10 +83,10 @@ class RobotView:
 
         self.game_manager.place_tile(orientation, x, y)
 
-        if player != self.player.get_id():
+        if player != self.player.getID():
             self.game_manager.place_meeple(x, y, meeple_type, meeple_position, Player(player, 10))
         else:
-            self.player.decrement_meeple_count()
+            self.player.decrementMeepleCount()
             self.game_manager.place_meeple(x, y, meeple_type, meeple_position, self.player)
 
     @JOverride
@@ -97,7 +94,7 @@ class RobotView:
         if id != "arbitre":
             return
 
-        if player != self.player.get_id():
+        if player != self.player.getID():
             return
 
         tile = self.game_manager.last_drawn_tile
@@ -105,8 +102,6 @@ class RobotView:
         self._play_turn(tile)
 
     def _play_turn(self, tile):
-        print("Playing my turn")
-
         if self.game_manager.should_place_meeple(tile):
             move = self.game_manager.get_meeple_placement(tile)
 
@@ -122,7 +117,7 @@ class RobotView:
                 return
 
             orientation, x, y = move
-            self.delegate.send("PLACES", self.player.get_id(), orientation, x, y)
+            self.delegate.send("PLACES", self.player.getID(), orientation, x, y)
 
 if __name__ == '__main__':
     if len(sys.argv) != 4:
