@@ -24,6 +24,11 @@ public class PlayerViewPython extends PlayerView<PlayerClient> {
     }
 
     @Override
+    public void updateOnPlaceWithMeeple(String id, String idPrime, String orientation, int x, int y, String meeple_type, String meeple_position){
+        callback.updateOnPlaceWithMeeple(id, idPrime, orientation, x, y, meeple_type, meeple_position);
+    }
+
+    @Override
     public void updateOnBlameWithReason(String id, String player, String reason){
         callback.updateOnBlameWithReason(id, player, reason);
     }

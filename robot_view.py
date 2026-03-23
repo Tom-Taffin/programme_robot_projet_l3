@@ -28,6 +28,14 @@ class PythonCallback:
             traceback.print_exc()
 
     @JOverride
+    def updateOnPlaceWithMeeple(self, id, player, orientation, x, y, meeple_type, meeple_position):
+        try:
+            self.robot_view.updateOnPlaceWithMeeple(id, player, orientation, x, y, meeple_type, meeple_position)
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+
+    @JOverride
     def updateOnBlameWithReason(self, id, player, reason):
         try:
             self.robot_view.updateOnBlameWithReason(id, player, reason)
@@ -40,7 +48,7 @@ class RobotView:
         self.ip_address = ip_address
         self.port = port
         self.id = id
-        self.player = Player("ROBOT", 8)
+        self.player = Player(id, 8)
         self.game_manager = GameManager(self.player)
 
         callback = PythonCallback(self)
@@ -49,14 +57,19 @@ class RobotView:
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
+        print("updateOnOffer", id, player, tile)
+
         if id != "arbitre":
+            print("returning because not arbitre")
             return
 
         self.game_manager.save_last_drawn_tile(tile)
 
         if self.player.get_id() != player:
+            print("returning because not for me player")
             return
 
+        print("updateOnOffer2")
         self._play_turn(tile)
 
     @JOverride
@@ -65,6 +78,19 @@ class RobotView:
             return
 
         self.game_manager.place_tile(orientation, x, y)
+
+    @JOverride
+    def updateOnPlaceWithMeeple(self, id, player, orientation, x, y, meeple_type, meeple_position):
+        if id != "arbitre":
+            return
+
+        self.game_manager.place_tile(orientation, x, y)
+
+        if player != self.player.get_id():
+            self.game_manager.place_meeple(x, y, meeple_type, meeple_position, Player(player, 10))
+        else:
+            self.player.decrement_meeple_count()
+            self.game_manager.place_meeple(x, y, meeple_type, meeple_position, self.player)
 
     @JOverride
     def updateOnBlameWithReason(self, id, player, reason):
@@ -79,6 +105,8 @@ class RobotView:
         self._play_turn(tile)
 
     def _play_turn(self, tile):
+        print("Playing my turn")
+
         if self.game_manager.should_place_meeple(tile):
             move = self.game_manager.get_meeple_placement(tile)
 
