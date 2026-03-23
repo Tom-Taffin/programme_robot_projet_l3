@@ -57,23 +57,7 @@ class RobotView:
         if self.player.get_id() != player:
             return
 
-        if self.game_manager.should_place_meeple(tile):
-            move = self.game_manager.get_meeple_placement(tile)
-
-            if move is None:
-                return
-
-            orientation, x, y, direction, zone_index = move
-            self.delegate.send("PLACES", self.id, orientation, x, y, "regular", str(direction)[0] + str(zone_index))
-        else:
-            move = self.game_manager.get_tile_placement(tile)
-
-            if move is None:
-                return
-
-            orientation, x, y = move
-            self.delegate.send("PLACES", self.player.get_id(), orientation, x, y)
-
+        self._play_turn(tile)
 
     @JOverride
     def updateOnPlace(self, id, player, orientation, x, y):
@@ -92,6 +76,9 @@ class RobotView:
 
         tile = self.game_manager.last_drawn_tile
 
+        self._play_turn(tile)
+
+    def _play_turn(self, tile):
         if self.game_manager.should_place_meeple(tile):
             move = self.game_manager.get_meeple_placement(tile)
 

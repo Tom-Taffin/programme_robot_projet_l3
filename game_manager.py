@@ -1,8 +1,12 @@
+from absl.logging import exception
+
 import jvm
 import jpype
-from l3s6.projet.star.game.board import Board
-from l3s6.projet.star.game.board import Coordinates
-from l3s6.projet.star.game.tile import Tile, TileBuilder
+from l3s6.projet.star.game.board import Board, Coordinates
+from l3s6.projet.star.game.meeple import Meeple
+from l3s6.projet.star.game.tile import Tile, TileBuilder, Direction
+from java.lang import Character
+
 from random_move_strategy import RandomMoveStrategy
 
 class GameManager:
@@ -24,6 +28,24 @@ class GameManager:
             return
 
         self.board.putTileAt(tile, Coordinates(x, y))
+
+    def place_meeple(self, x, y, type, position, player):
+        coordinates = Coordinates(x, y)
+        tile = self.board.getTileAt(coordinates)
+
+        try:
+            if position == "A":
+                tile.setAbbeyMeeple(Meeple(player, coordinates))
+                return
+
+            index = int(position[1:])
+            zone = tile.getZoneAt(Direction.fromChar(Character(position[0])), index)
+
+            zone.setMeeple(Meeple(player, coordinates))
+
+        except Exception as e:
+            print(e)
+
 
     def should_place_meeple(self, tile_string):
         """
