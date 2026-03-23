@@ -4,6 +4,7 @@ from jpype import JImplements, JOverride
 from l3s6.projet.star.robot import IPythonCallback
 from l3s6.projet.star.robot import PlayerViewPython
 from l3s6.projet.star.game.player import Player
+from l3s6.projet.star.interaction.role import Role
 
 from game_manager import GameManager
 
@@ -58,7 +59,7 @@ class RobotView:
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
-        if id != "arbitre":
+        if self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             print("returning because not arbitre")
             return
 
@@ -71,14 +72,14 @@ class RobotView:
 
     @JOverride
     def updateOnPlace(self, id, player, orientation, x, y):
-        if id != "arbitre":
+        if self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
 
         self.game_manager.place_tile(orientation, x, y)
 
     @JOverride
     def updateOnPlaceWithMeeple(self, id, player, orientation, x, y, meeple_type, meeple_position):
-        if id != "arbitre":
+        if self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
 
         self.game_manager.place_tile(orientation, x, y)
@@ -91,7 +92,7 @@ class RobotView:
 
     @JOverride
     def updateOnBlameWithReason(self, id, player, reason):
-        if id != "arbitre":
+        if self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
 
         if player != self.player.getID():
