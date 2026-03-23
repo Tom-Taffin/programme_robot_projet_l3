@@ -1,4 +1,5 @@
 import jvm
+import sys
 from jpype import JImplements, JOverride
 from l3s6.projet.star.robot import IPythonCallback
 from l3s6.projet.star.robot import PlayerViewPython
@@ -109,7 +110,15 @@ class RobotView:
             self.delegate.send("PLACES", self.player.get_id(), orientation, x, y)
 
 if __name__ == '__main__':
-    robot = RobotView("localhost", 3000, "ROBOT")
+    if len(sys.argv) != 4:
+        print("Usage: python robot_view.py <ipAddress> <port> <id>")
+        sys.exit(1)
+
+    ipAddress = sys.argv[1]
+    port = int(sys.argv[2])
+    id_robot = sys.argv[3]
+
+    robot = RobotView(ipAddress, port, id_robot)
 
     while True:
         pass
