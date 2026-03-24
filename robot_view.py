@@ -74,7 +74,6 @@ class RobotView:
         self.delegate = PlayerViewPython(ip_address, port, id, callback)
         self.delegate.send("PLAYS")
 
-    @JOverride
     def initialize_players(self, id, player, meeple_type, nb_meeple):
         if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
@@ -83,7 +82,6 @@ class RobotView:
             self.player = Player(self.id, nb_meeple)
             self.game_manager.set_robot_player(self.player)
 
-    @JOverride
     def updateOnOffer(self, id, player, tile):
         if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
@@ -95,14 +93,12 @@ class RobotView:
         
         self._play_turn(tile)
 
-    @JOverride
     def updateOnPlace(self, id, player, orientation, x, y):
         if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
 
         self.game_manager.place_tile(orientation, x, y)
 
-    @JOverride
     def updateOnPlaceWithMeeple(self, id, player, orientation, x, y, meeple_type, meeple_position):
         if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return

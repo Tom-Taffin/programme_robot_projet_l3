@@ -10,8 +10,10 @@ from l3s6.projet.star.game.player import Player
 
 class GameManagerTest(unittest.TestCase):
     def test_place_tile(self):
-        player = Player("Robot", 8)
-        game_manager = GameManager(player)
+        game_manager = GameManager()
+
+        player = Player("Robot", 7)
+        game_manager.set_robot_player(player)
         tile_string = "f0-f0-f0-f0"
         game_manager.save_last_drawn_tile(tile_string)
         game_manager.place_tile("E", 0, -1)
@@ -23,8 +25,10 @@ class GameManagerTest(unittest.TestCase):
         self.assertEqual(Orientation.EAST, game_manager.board.getTileAt(coord).getOrientation())
 
     def test_place_meeple(self):
-        player = Player("Robot", 8)
-        game_manager = GameManager(player)
+        game_manager = GameManager()
+
+        player = Player("Robot", 7)
+        game_manager.set_robot_player(player)
         tile_string = "f0-f0r1f2-f2-f2r1f0"
         game_manager.save_last_drawn_tile(tile_string)
         game_manager.place_tile("N", 0, -1)
