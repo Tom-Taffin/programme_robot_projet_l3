@@ -81,6 +81,6 @@ Il ne reste qu'à faire une classe Python qui implémente l'interface **IPythonC
 
 ## Dépendances
 
-- **Game Elements** : librairie contenant les classes du jeu Carcassonne
-- **Carcassonne Connection Library** : librairie gérant la communication avec le réflecteur
+- [Game Elements](https://gitlab-etu.fil.univ-lille.fr/l3s6-projet-g6-star/game-elements) : librairie contenant les classes du jeu Carcassonne
+- [Carcassonne Connection Library](https://gitlab-etu.fil.univ-lille.fr/l3s6-projet-g6-star/carcassonne_connection_library) : librairie gérant la communication avec le réflecteur
 - **JPype** : librairie Python permettant d'utiliser des classes Java depuis Python
