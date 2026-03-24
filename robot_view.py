@@ -45,17 +45,43 @@ class PythonCallback:
             import traceback
             traceback.print_exc()
 
+    @JOverride
+    def updateOnCollectAtStart(self, id, player, meeple_type, nb_meeple):
+        try:
+            self.robot_view.initialize_players(id, player, meeple_type, nb_meeple)
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+
+    @JOverride
+    def updateOnCollect(self, id, player, meeple_type, x, y):
+        try:
+            self.robot_view.collect_meeple(id, player, meeple_type, x ,y)
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+
+
 class RobotView:
     def __init__(self, ip_address, port, id):
         self.ip_address = ip_address
         self.port = port
         self.id = id
-        self.player = Player(id, 8)
-        self.game_manager = GameManager(self.player)
+        self.player = None
+        self.game_manager = GameManager()
 
         callback = PythonCallback(self)
         self.delegate = PlayerViewPython(ip_address, port, id, callback)
         self.delegate.send("PLAYS")
+
+    @JOverride
+    def initialize_players(self, id, player, meeple_type, nb_meeple):
+        if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
+            return
+
+        if player == self.id:
+            self.player = Player(self.id, nb_meeple)
+            self.game_manager.set_robot_player(self.player)
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
@@ -89,7 +115,14 @@ class RobotView:
             self.player.decrementMeepleCount()
             self.game_manager.place_meeple(x, y, meeple_type, meeple_position, self.player)
 
-    @JOverride
+
+    def collect_meeple(self, id, player, meeple_type, x, y):
+        if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
+            return
+
+        self.game_manager.collect_meeple(player, meeple_type, x, y)
+
+
     def updateOnBlameWithReason(self, id, player, reason):
         if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return

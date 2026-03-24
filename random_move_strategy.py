@@ -8,7 +8,7 @@ from l3s6.projet.star.game.tile import Direction
 from l3s6.projet.star.game.edge import Topology
 
 class RandomMoveStrategy(MoveStrategy):
-    def should_place_meeple(self, tile_string, player):
+    def should_place_meeple(self, tile_string):
         """
         Returns True if the robot should place a meeple with the tile.
         """
@@ -21,20 +21,20 @@ class RandomMoveStrategy(MoveStrategy):
             if edge.getSize() == 1 and edge.getZoneAt(0).getTopology() == Topology.FIELD:
                 nbFields += 1
 
-        return nbFields < 4 and random.random() < 0.5 and super().should_place_meeple(tile_string, player)
+        return nbFields < 4 and random.random() < 0.5 and super().should_place_meeple(tile_string)
 
-    def get_tile_placement(self, tile_string, player):
+    def get_tile_placement(self, tile_string):
         """
         Returns a random possible move with the given tile, or None if there are no valid moves.
         """
         return random.choice(self.valid_tile_placements(tile_string))
 
-    def get_meeple_placement(self, tile_string, player):
+    def get_meeple_placement(self, tile_string):
         """
         Returns a random valid zone to place a meeple on the given tile, or None if there are no valid moves.
         """
 
-        placement = self.get_tile_placement(tile_string, player)
+        placement = self.get_tile_placement(tile_string)
         if placement is None:
             return None
 

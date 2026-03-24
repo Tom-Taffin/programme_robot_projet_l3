@@ -7,22 +7,24 @@ from l3s6.projet.star.game.tile import Tile, TileBuilder
 class MoveStrategy(ABC):
     def __init__(self, board):
         self.board = board
+        self.player = None
+        self.players = {}
 
-    def should_place_meeple(self, tile_string, player):
+    def should_place_meeple(self, tile_string):
         """
         Returns True if the robot should place a meeple with the tile.
         """
-        return player.hasMeeples()
+        return self.player.hasMeeples()
 
     @abstractmethod
-    def get_tile_placement(self, tile_string, player):
+    def get_tile_placement(self, tile_string):
         """
         Returns a valid move for this tile, or None if there are no valid moves.
         """
         return None
 
     @abstractmethod
-    def get_meeple_placement(self, tile_string, player):
+    def get_meeple_placement(self, tile_string):
         """
         Returns a valid move for this tile and a meeple, or None if there are no valid moves.
         """

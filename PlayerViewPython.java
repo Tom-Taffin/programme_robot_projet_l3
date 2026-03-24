@@ -32,4 +32,14 @@ public class PlayerViewPython extends PlayerView<PlayerClient> {
     public void updateOnBlameWithReason(String id, String player, String reason){
         callback.updateOnBlameWithReason(id, player, reason);
     }
+
+    @Override
+    public void updateOnCollectAtStart(String id, String player, String meeple_type, int amount){
+        callback.updateOnCollectAtStart(id, player, meeple_type, amount);
+    }
+
+    @Override
+    public void updateOnCollect(String id, String player, String meeple_type, int x, int y){
+        callback.updateOnCollect(id, player, meeple_type, x, y);
+    }
 }
