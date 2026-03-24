@@ -42,7 +42,7 @@ class GameManager:
             zone.setMeeple(Meeple(player, coordinates))
 
         except Exception as e:
-            print(e)
+            return
 
 
     def should_place_meeple(self, tile_string):

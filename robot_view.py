@@ -59,8 +59,7 @@ class RobotView:
 
     @JOverride
     def updateOnOffer(self, id, player, tile):
-        if self.delegate.getRoleManager().isRole(id, Role.REFEREE):
-            print("returning because not arbitre")
+        if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
 
         self.game_manager.save_last_drawn_tile(tile)
@@ -72,14 +71,14 @@ class RobotView:
 
     @JOverride
     def updateOnPlace(self, id, player, orientation, x, y):
-        if self.delegate.getRoleManager().isRole(id, Role.REFEREE):
+        if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
 
         self.game_manager.place_tile(orientation, x, y)
 
     @JOverride
     def updateOnPlaceWithMeeple(self, id, player, orientation, x, y, meeple_type, meeple_position):
-        if self.delegate.getRoleManager().isRole(id, Role.REFEREE):
+        if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
 
         self.game_manager.place_tile(orientation, x, y)
@@ -92,7 +91,7 @@ class RobotView:
 
     @JOverride
     def updateOnBlameWithReason(self, id, player, reason):
-        if self.delegate.getRoleManager().isRole(id, Role.REFEREE):
+        if not self.delegate.getRoleManager().isRole(id, Role.REFEREE):
             return
 
         if player != self.player.getID():
