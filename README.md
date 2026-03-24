@@ -5,20 +5,26 @@ Ce programme agit comme un joueur humain: quand il reçoit une tuile, il doit d�
 
 ## Installation
 
+Installer la librairie *Python* JPype:
+
+```bash
+pip install jpype1
+```
+
 Récupérer les fichiers présents sur le répertoire git, et lancer les commandes suivantes:
 
 *Linux:*
 ```bash
-javac -cp "dependencies/PlayerView.jar:dependencies/game-elements-1.0-SNAPSHOT-jar-with-dependencies.jar"
-      --release 11
+javac -cp "dependencies/PlayerMain.jar:dependencies/game-elements-1.0-SNAPSHOT-jar-with-dependencies.jar" \
+      --release 11 \
       -d target/ IPythonCallback.java PlayerViewPython.java
 ```
 
 *Windows:*
 ```bash
-javac -cp "dependencies/PlayerView.jar;dependencies/game-elements-1.0-SNAPSHOT-jar-with-dependencies.jar"
-      --release 11
-      -d target/ IPythonCallback.java PlayerViewPython.java
+javac -cp "dependencies/PlayerMain.jar;dependencies/game-elements-1.0-SNAPSHOT-jar-with-dependencies.jar" \
+      --release 11 \
+      -d target/ IPythonCallback.java PlayerViewPython.java \
 ```
 
 Pour éxecuter le programme robot, il faut lancer la commande:
@@ -77,4 +83,4 @@ Il ne reste qu'à faire une classe Python qui implémente l'interface **IPythonC
 
 - **Game Elements** : librairie contenant les classes du jeu Carcassonne
 - **Carcassonne Connection Library** : librairie gérant la communication avec le réflecteur
-- **JPype** : librairie Python permettant d'utiliser des classes Java depuis Python (à installer avec `pip install jpype1`)
+- **JPype** : librairie Python permettant d'utiliser des classes Java depuis Python
