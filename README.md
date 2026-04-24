@@ -1,4 +1,4 @@
-# Programme Robot
+# Programme Robot - Projet l3
 
 Le programme robot constitue une base pour développer un programme robot qui peut jouer à Carcassonne.
 Ce programme agit comme un joueur humain: quand il reçoit une tuile, il doit décider de la position où la poser, et s'il veut y placer un meeple.
