@@ -15,16 +15,12 @@ Récupérer les fichiers présents sur le répertoire git, et lancer les command
 
 *Linux:*
 ```bash
-javac -cp "dependencies/PlayerMain.jar:dependencies/game-elements-1.0-SNAPSHOT-jar-with-dependencies.jar" \
-      --release 11 \
-      -d target/ IPythonCallback.java PlayerViewPython.java
+javac -cp "dependencies/PlayerMain.jar:dependencies/game-elements-1.0-SNAPSHOT-jar-with-dependencies.jar" --release 11 -d target/ IPythonCallback.java PlayerViewPython.java
 ```
 
 *Windows:*
 ```bash
-javac -cp "dependencies/PlayerMain.jar;dependencies/game-elements-1.0-SNAPSHOT-jar-with-dependencies.jar" \
-      --release 11 \
-      -d target/ IPythonCallback.java PlayerViewPython.java \
+javac -cp "dependencies/PlayerMain.jar;dependencies/game-elements-1.0-SNAPSHOT-jar-with-dependencies.jar" --release 11 -d target/ IPythonCallback.java PlayerViewPython.java
 ```
 
 Pour éxecuter le programme robot, il faut lancer la commande:
